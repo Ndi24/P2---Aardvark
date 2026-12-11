@@ -26,7 +26,7 @@ def get_user_choice(word_type):
     #List for the lettering of choices
     letters = ["a","b", "c", "d", "e"]
     # Loop to display the 5 choices
-    for index in range(1, 6):
+    for index in range(5):
         print(f"{letters[index]}) {word_type[index]}")
 
     # Make sure valid answer is given
@@ -75,7 +75,7 @@ def main():
     completed_story = create_story(story_file, user_selected_choices)
 
     # Print story
-    print("Your completed Story: \n\n")
+    print("Your completed Story: \n")
     print(completed_story)
 
 
