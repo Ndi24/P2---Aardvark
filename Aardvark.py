@@ -36,7 +36,18 @@ def get_user_choice(word_type):
             choice_index = letters.index(user_answer) + 1
 
             return word_type[choice_index]
-        
+
+# Function to read story file and put in user word choices 
+def create_story(filename, user_selected_words):
+    with open(filename, "r") as file:
+        story = file.read()
+
+    for index in range(len(user_selected_words)):
+        placeholder = f"_{index + 1}_"
+
+        story = story.replace(placeholder, user_selected_words[index].upper())
+
+    return story        
 
 
 def main():
@@ -59,6 +70,13 @@ def main():
         # Add selected word to user selected choices list
         user_selected_choices.append(user_selected_word)
         print()
+
+    # Read story and replace placeholders
+    completed_story = create_story(story_file, user_selected_choices)
+
+    # Print story
+    print("Your completed Story: \n\n")
+    print(completed_story)
 
 
 main()
